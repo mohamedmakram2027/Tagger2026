@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>متجر الجودة السعودي | عرض خاص لفترة محدودة والدفع عند الاستلام</title>
+    <title>متجر السعودية | الدفع عند الاستلام والتوصيل السريع لجميع المناطق</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,375 +15,247 @@
             scroll-behavior: smooth;
         }
         
-        @keyframes pulse-border {
-            0%,
-            100% {
-                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
-            }
-            50% {
-                box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
-            }
+        .pulse-btn {
+            animation: pulse-shadow 2s infinite;
         }
         
-        .cta-pulse {
-            animation: pulse-border 2s infinite;
+        @keyframes pulse-shadow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.55);
+            }
+            70% {
+                box-shadow: 0 0 0 12px rgba(5, 150, 105, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(5, 150, 105, 0);
+            }
         }
     </style>
 </head>
 
-<body class="bg-slate-50 text-slate-800 pb-24 md:pb-0">
+<body class="bg-slate-50 text-slate-900 pb-24 sm:pb-8">
 
-    <!-- 1. شريط الاستعجال العلوي مع عداد 24 ساعة -->
-    <div class="bg-gradient-to-l from-emerald-950 via-emerald-900 to-emerald-950 text-white text-center py-2.5 px-3 text-xs sm:text-sm font-bold sticky top-0 z-50 shadow-md border-b border-emerald-700/50">
-        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-2">
-            <span id="top-badge-pct" class="bg-red-600 text-white px-2.5 py-0.5 rounded text-xs font-extrabold animate-pulse">🔥 عرض حصري</span>
-            <span id="top-promo-text">خصم لفترة محدودة + توصيل مجاني عند طلب قطعتين! ينتهي العرض خلال:</span>
-            <span id="countdown" class="bg-emerald-950 text-amber-300 border border-amber-400/50 px-2.5 py-0.5 rounded font-mono tracking-wider font-black">23:59:59</span>
-        </div>
+    <!-- شريط علوي تحفيزي -->
+    <div class="bg-emerald-800 text-white text-center py-2 px-3 text-xs sm:text-sm font-bold tracking-wide">
+        🇸🇦 توصيل سريع لجميع مدن ومناطق المملكة • 💳 الدفع نقداً عند الاستلام بعد المعاينة
     </div>
 
-    <!-- 2. الهيدر الرئيسي -->
-    <header class="bg-white border-b border-slate-200 py-3.5 px-4 shadow-sm">
-        <div class="max-w-5xl mx-auto flex items-center justify-between">
+    <!-- الهيدر -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-black text-xl shadow-sm">
-                    س
-                </div>
+                <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-black text-lg">🇸🇦</div>
                 <div>
-                    <h1 class="font-extrabold text-base sm:text-lg text-slate-900 leading-tight">متجر الجودة السعودي</h1>
-                    <p class="text-[11px] text-emerald-700 font-semibold">شحن سريع وموحد لجميع مناطق المملكة 🇸🇦</p>
+                    <div class="font-black text-sm sm:text-base text-slate-900 leading-tight">متجر النوادر السعودي</div>
+                    <div class="text-[11px] text-emerald-700 font-bold">ضمان ذهبي • استبدال فوري</div>
                 </div>
             </div>
-
-            <div class="flex items-center gap-2 sm:gap-3">
-                <button onclick="openTrackingModal()" class="flex items-center gap-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-800 hover:text-emerald-800 border border-slate-200 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
-                    <span>📦</span>
-                    <span>تتبع طلبك</span>
-                </button>
-                <a href="#order-form-section" class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm transition">
-                    <span>اطلب الحين</span>
+            <div class="flex items-center gap-2">
+                <a href="#track-order-section" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-extrabold text-xs sm:text-sm px-3 py-2 rounded-xl transition">
+                    🚚 تتبع طلبك
+                </a>
+                <a href="#order-form-section" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow transition">
+                    اطلب الآن 👇
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- 3. القسم الرئيسي للمنتج -->
-    <main class="max-w-5xl mx-auto px-4 py-6 sm:py-10 space-y-10">
-        <!-- حالة التحميل أو عدم توفر منتج -->
-        <div id="loading-state" class="text-center py-20">
-            <div class="text-3xl mb-2 animate-bounce">⏳</div>
-            <p class="font-bold text-slate-600">جاري تحميل تفاصيل العرض...</p>
-        </div>
+    <!-- شاشة التحميل -->
+    <div id="loading-screen" class="max-w-5xl mx-auto px-4 py-20 text-center space-y-3">
+        <div class="w-12 h-12 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+        <p class="text-sm font-bold text-slate-500">جاري تحميل عروض المتجر...</p>
+    </div>
 
-        <div id="no-product-state" class="hidden text-center py-20 bg-white rounded-2xl border border-slate-200 p-6">
-            <div class="text-4xl mb-3">🛍️</div>
-            <h2 class="text-xl font-black text-slate-900 mb-1">نعمل حالياً على تحديث عروضنا!</h2>
-            <p class="text-sm text-slate-500">يرجى العودة بعد قليل أو التواصل معنا عبر واتساب.</p>
-        </div>
+    <!-- المحتوى الرئيسي -->
+    <main id="store-content" class="hidden max-w-5xl mx-auto px-4 pt-5 sm:pt-8 space-y-10">
 
-        <div id="product-content" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- قسم المنتج الأساسي (الواجهة) -->
+        <section id="hero-product-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-            <!-- معرض الصور + صندوق السعر قبل وبعد الخصم والعداد -->
-            <div class="lg:col-span-6 space-y-4">
-                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
-                    <div class="relative rounded-xl overflow-hidden bg-slate-100 aspect-square mb-3">
-                        <span id="stock-badge" class="absolute top-3 right-3 bg-red-600 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow">
-                            الأكثر مبيعاً في السعودية 🔥
-                        </span>
-                        <span id="free-shipping-corner-badge" class="hidden absolute top-3 left-3 bg-emerald-600 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow">
-                            توصيل مجاني 🚚
-                        </span>
-                        <img id="main-product-img" src="" alt="صورة المنتج" class="w-full h-full object-cover transition duration-300">
-                    </div>
-                    <div id="thumbnails-container" class="grid grid-cols-4 gap-2.5"></div>
-
-                    <!-- شارات الثقة -->
-                    <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-slate-100 text-center">
-                        <div class="p-2 rounded-xl bg-emerald-50/70">
-                            <div class="text-xl mb-1">💵</div>
-                            <div class="text-xs font-bold text-slate-800">الدفع عند الاستلام</div>
-                            <div class="text-[10px] text-slate-500">افحص طلبك أولاً</div>
-                        </div>
-                        <div class="p-2 rounded-xl bg-emerald-50/70">
-                            <div class="text-xl mb-1">🚚</div>
-                            <div class="text-xs font-bold text-slate-800">توصيل 2 - 5 أيام</div>
-                            <div class="text-[10px] text-slate-500">لجميع مناطق المملكة</div>
-                        </div>
-                        <div class="p-2 rounded-xl bg-emerald-50/70">
-                            <div class="text-xl mb-1">🛡️</div>
-                            <div class="text-xs font-bold text-slate-800">ضمان الاسترجاع</div>
-                            <div class="text-[10px] text-slate-500">ضمان ذهبي 7 أيام</div>
-                        </div>
-                    </div>
+            <!-- معرض الصور -->
+            <div class="lg:col-span-6 space-y-3">
+                <div class="relative bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm aspect-square">
+                    <span id="discount-badge" class="hidden absolute top-3 right-3 bg-red-600 text-white font-black text-xs px-3 py-1.5 rounded-full shadow z-10"></span>
+                    <img id="main-product-img" src="" alt="صورة المنتج" class="w-full h-full object-cover">
                 </div>
-
-                <!-- بطاقة العرض: السعر مشطوب قبل العرض + السعر بعد العرض + عداد 24 ساعة -->
-                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border-2 border-emerald-500/50 text-center space-y-3">
-                    <div class="inline-flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 px-3 py-1 rounded-full text-xs font-extrabold">
-                        <span id="card-timer-label">⏳ ينتهي العرض خلال:</span>
-                        <span id="card-countdown" class="font-mono font-black text-red-800">23:59:59</span>
-                    </div>
-
-                    <div class="flex flex-wrap items-center justify-center gap-3">
-                        <div id="old-price-wrapper" class="flex flex-col items-center">
-                            <span class="text-[10px] font-bold text-slate-400">قبل العرض</span>
-                            <span id="direct-old-price-display" class="text-base sm:text-lg font-extrabold text-red-500/80 line-through decoration-2">0 ر.س</span>
-                        </div>
-                        <div id="price-divider" class="h-8 w-px bg-slate-200"></div>
-                        <div class="flex flex-col items-center">
-                            <span class="text-[10px] font-bold text-emerald-700">سعر العرض اليوم</span>
-                            <span id="direct-price-display" class="text-2xl sm:text-3xl font-black text-emerald-700">0 ر.س</span>
-                        </div>
-                        <span id="discount-percent-badge" class="bg-red-600 text-white text-xs font-black px-2.5 py-1 rounded-lg shadow-sm">
-                            خصم 20%
-                        </span>
-                    </div>
-
-                    <div class="text-[11px] font-bold text-slate-500">
-                        <span id="saved-money-text" class="text-emerald-700 font-extrabold"></span> • شامل ضريبة القيمة المضافة 15%
-                    </div>
-
-                    <a href="#order-form-section" id="direct-order-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base py-3.5 px-6 rounded-xl shadow-md cta-pulse transition flex items-center justify-center gap-2">
-                        <span>🛒 اغتنم العرض واطلب الآن — الدفع عند الاستلام</span>
-                    </a>
-                    <p id="stock-counter-text" class="text-xs font-bold text-amber-700"></p>
-                </div>
+                <div id="thumbnails-row" class="grid grid-cols-5 gap-2"></div>
             </div>
 
             <!-- تفاصيل المنتج ونموذج الطلب -->
-            <div class="lg:col-span-6 space-y-6">
-                <div>
-                    <div class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 px-3 py-1 rounded-full text-xs font-bold mb-2.5">
-                        <span>⭐⭐⭐⭐⭐</span>
-                        <span>تقييم 4.9/5 (أكثر من 1,420 عميل في المملكة)</span>
+            <div class="lg:col-span-6 space-y-5">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                        <span class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-lg">🔥 الأكثر مبيعاً في السعودية</span>
+                        <span id="stock-badge" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-lg"></span>
                     </div>
-                    <h2 id="product-title" class="text-2xl sm:text-3xl font-black text-slate-900 leading-snug mb-2"></h2>
-                    <p id="product-description" class="text-sm sm:text-base text-slate-600 leading-relaxed whitespace-pre-line"></p>
+
+                    <h1 id="product-title" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug"></h1>
+
+                    <div class="flex items-baseline gap-3 pt-1">
+                        <span id="product-price" class="text-3xl font-black text-emerald-700"></span>
+                        <span id="product-old-price" class="text-base font-bold text-slate-400 line-through"></span>
+                        <span id="shipping-pill" class="text-xs font-extrabold px-2.5 py-1 rounded-lg"></span>
+                    </div>
+
+                    <p id="product-desc" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line border-t border-slate-100 pt-3"></p>
                 </div>
 
-                <!-- اختيار الكمية / الباقة -->
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-                    <h3 class="font-extrabold text-base text-slate-900 mb-3 flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center">1</span>
-                        <span>اختر الكمية المناسبة لك:</span>
-                    </h3>
+                <!-- اختيار الباقة / الكمية -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                    <div class="text-sm font-black text-slate-900">1️⃣ اختر العرض المناسب لك:</div>
                     <div id="bundles-container" class="space-y-2.5"></div>
                 </div>
 
-                <!-- فورم الطلب السريع -->
-                <div id="order-form-section" class="bg-white p-5 sm:p-6 rounded-2xl shadow-md border-2 border-emerald-600/30">
-                    <h3 class="font-extrabold text-lg text-slate-900 mb-1 flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center">2</span>
-                        <span>أدخل بيانات التوصيل (الدفع عند الاستلام):</span>
-                    </h3>
-                    <p class="text-xs text-slate-500 mb-4">لن تدفع أي ريال الآن — الدفع نقداً أو شبكة عند استلام طلبك.</p>
-
-                    <form id="cod-order-form" class="space-y-4">
+                <!-- نموذج إتمام الطلب -->
+                <div id="order-form-section" class="bg-white rounded-2xl border-2 border-emerald-600 p-5 sm:p-6 shadow-md space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل <span class="text-red-500">*</span></label>
-                            <input type="text" id="customer-name" required placeholder="مثال: عبدالله محمد العتيبي" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm font-semibold">
+                            <h2 class="text-base sm:text-lg font-black text-slate-900">2️⃣ أدخل بيانات التوصيل (الدفع عند الاستلام)</h2>
+                            <p class="text-xs text-slate-500">لا حاجة لبطاقة بنكية — ادفع كاش للمندوب عند استلام طلبك</p>
                         </div>
+                        <span class="text-2xl">🚚</span>
+                    </div>
 
+                    <form id="checkout-form" class="space-y-3.5">
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">رقم الجوال السعودي <span class="text-red-500">*</span></label>
-                            <input type="tel" id="customer-phone" required placeholder="05xxxxxxxx" dir="ltr" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm font-bold text-right">
-                            <p id="phone-error" class="text-xs text-red-600 font-bold mt-1 hidden">يرجى إدخال رقم جوال سعودي صحيح يبدأ بـ 05 (10 أرقام).</p>
+                            <label class="block text-xs font-extrabold text-slate-700 mb-1">الاسم الكامل <span class="text-red-500">*</span></label>
+                            <input type="text" id="cust-name" required placeholder="مثال: عبدالله محمد العتيبي" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-sm font-bold">
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">المدينة / المنطقة <span class="text-red-500">*</span></label>
-                                <select id="customer-city" required class="w-full px-3 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm font-bold bg-white">
-                                    <option value="">-- اختر مدينتك --</option>
-                                </select>
+                                <label class="block text-xs font-extrabold text-slate-700 mb-1">رقم الجوال السعودي <span class="text-red-500">*</span></label>
+                                <input type="tel" id="cust-phone" required placeholder="05XXXXXXXX" maxlength="10" dir="ltr" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-sm font-black text-left">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">الحي واسم الشارع بالتفصيل <span class="text-red-500">*</span></label>
-                                <input type="text" id="customer-address" required placeholder="مثال: حي الياسمين، شارع أنس بن مالك" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm font-semibold">
+                                <label class="block text-xs font-extrabold text-slate-700 mb-1">المدينة <span class="text-red-500">*</span></label>
+                                <select id="cust-city" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-sm font-bold bg-white">
+                                    <option value="">اختر المدينة...</option>
+                                    <option value="الرياض">الرياض</option>
+                                    <option value="جدة">جدة</option>
+                                    <option value="مكة المكرمة">مكة المكرمة</option>
+                                    <option value="المدينة المنورة">المدينة المنورة</option>
+                                    <option value="الدمام">الدمام</option>
+                                    <option value="الخبر">الخبر</option>
+                                    <option value="الظهران">الظهران</option>
+                                    <option value="الأحساء">الأحساء</option>
+                                    <option value="الطائف">الطائف</option>
+                                    <option value="تبوك">تبوك</option>
+                                    <option value="بريدة">بريدة</option>
+                                    <option value="عنيزة">عنيزة</option>
+                                    <option value="حائل">حائل</option>
+                                    <option value="أبها">أبها</option>
+                                    <option value="خميس مشيط">خميس مشيط</option>
+                                    <option value="جازان">جازان</option>
+                                    <option value="نجران">نجران</option>
+                                    <option value="ينبع">ينبع</option>
+                                    <option value="الجبيل">الجبيل</option>
+                                    <option value="حفر الباطن">حفر الباطن</option>
+                                    <option value="عرعر">عرعر</option>
+                                    <option value="سكاكا">سكاكا</option>
+                                    <option value="الباحة">الباحة</option>
+                                    <option value="مدينة أخرى">مدينة أخرى</option>
+                                </select>
                             </div>
                         </div>
 
-                        <!-- ملخص الحساب الفوري -->
-                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2 text-sm">
-                            <div id="summary-old-row" class="flex justify-between text-slate-500 font-semibold">
-                                <span>السعر الأصلي قبل العرض:</span>
-                                <span id="summary-old-price" class="line-through text-red-500/80">0 ر.س</span>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 mb-1">الحي والشارع وأقرب معلم <span class="text-red-500">*</span></label>
+                            <input type="text" id="cust-address" required placeholder="مثال: حي النرجس، شارع الأمير فيصل، بجانب مسجد..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-sm font-bold">
+                        </div>
+
+                        <!-- ملخص الحساب -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5 text-xs font-bold">
+                            <div class="flex justify-between text-slate-600">
+                                <span>المنتج المختار (<span id="summary-qty">1</span> قطعة):</span>
+                                <span id="summary-subtotal">0 ر.س</span>
                             </div>
-                            <div class="flex justify-between text-slate-700 font-bold">
-                                <span>السعر بعد الخصم:</span>
-                                <span id="summary-bundle-price" class="text-emerald-700">0 ر.س</span>
+                            <div class="flex justify-between text-slate-600">
+                                <span>رسوم التوصيل:</span>
+                                <span id="summary-shipping">0 ر.س</span>
                             </div>
-                            <div class="flex justify-between text-slate-600 font-semibold">
-                                <span>رسوم التوصيل لجميع مناطق المملكة:</span>
-                                <span id="summary-shipping-price">28 ر.س</span>
-                            </div>
-                            <div class="border-t border-slate-200 pt-2 flex justify-between items-center font-black text-base text-slate-900">
-                                <span>الإجمالي شامل الضريبة والتوصيل:</span>
-                                <span id="summary-total-price" class="text-emerald-700 text-lg">0 ر.س</span>
+                            <div class="flex justify-between text-base font-black text-slate-900 border-t border-slate-200 pt-2">
+                                <span>الإجمالي الدفع عند الاستلام:</span>
+                                <span id="summary-total" class="text-emerald-700">0 ر.س</span>
                             </div>
                         </div>
 
-                        <button type="submit" id="submit-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 text-white font-black text-base sm:text-lg py-4 rounded-xl shadow-lg cta-pulse transition flex items-center justify-center gap-2">
-                            <span>تأكيد الطلب الآن — الدفع عند الاستلام</span>
-                            <span>🛒</span>
+                        <p id="form-error" class="hidden text-xs text-red-600 font-bold bg-red-50 p-2.5 rounded-lg border border-red-200"></p>
+
+                        <button type="submit" id="submit-order-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-4 rounded-xl text-base shadow-lg pulse-btn transition">
+                            ✅ تأكيد الطلب الآن (الدفع عند الاستلام)
                         </button>
                     </form>
-
-                    <!-- زر استفسار سريع -->
-                    <div class="mt-4 pt-3 border-t border-slate-100 text-center">
-                        <button type="button" onclick="openInquiryModal()" class="text-xs sm:text-sm font-bold text-emerald-700 hover:text-emerald-800 underline">
-                            💬 لديك استفسار قبل الطلب؟ أرسل سؤالك مباشرة
-                        </button>
-                    </div>
                 </div>
             </div>
-        </div>
-
-        <!-- 4. قسم المعلومات الإرشادية للعملاء في المملكة -->
-        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
-            <div class="flex items-center gap-2.5 border-b border-slate-100 pb-4 mb-5">
-                <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-black">ℹ️</span>
-                <div>
-                    <h3 class="text-lg sm:text-xl font-black text-slate-900">معلومات إرشادية حول الشحن والتوصيل في المملكة 🇸🇦</h3>
-                    <p class="text-xs text-slate-500">خطوات معالجة طلبك وضمانات الشراء والاسترجاع</p>
-                </div>
-            </div>
-
-            <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700">
-                <li class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-4 flex items-start gap-3">
-                    <span class="text-xl mt-0.5">📞</span>
-                    <div>
-                        <h4 class="font-extrabold text-slate-900 mb-1">تأكيد الطلب ومواعيد العمل</h4>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            خلال 24 ساعة من تسجيل طلبك يتواصل معك فريق خدمة العملاء عبر مكالمة أو رسالة لتأكيد العنوان والمنتج (مواعيد العمل من 9 صباحاً حتى 5 مساءً بتوقيت المملكة). الطلبات المسجلة قبل الساعة 3 عصراً يتم تأكيدها في نفس اليوم.
-                        </p>
-                    </div>
-                </li>
-
-                <li class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-4 flex items-start gap-3">
-                    <span class="text-xl mt-0.5">🚚</span>
-                    <div>
-                        <h4 class="font-extrabold text-slate-900 mb-1">مواعيد التوصيل في المملكة</h4>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            <strong>المدن الرئيسية (الرياض، جدة، الدمام):</strong> التوصيل خلال <strong>2 - 3 أيام</strong> عمل.<br>
-                            <strong>باقي مناطق ومدن المملكة:</strong> التوصيل خلال <strong>4 - 5 أيام</strong> عمل، ويتواصل معك المندوب لتحديد الموعد المناسب للاستلام.
-                        </p>
-                    </div>
-                </li>
-
-                <li class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-4 flex items-start gap-3">
-                    <span class="text-xl mt-0.5">🔔</span>
-                    <div>
-                        <h4 class="font-extrabold text-slate-900 mb-1">متابعة التوصيل والرد على المندوب</h4>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            نحرص على الوصول إليك بأكثر من محاولة تواصل على مدار 3 أيام لتأكيد الطلب، وفي حال عدم الرد على مكالمات مندوب الشحن أو الرغبة في تأجيل الموعد يتم تعليق الشحنة مؤقتاً حتى التنسيق معك مجدداً.
-                        </p>
-                    </div>
-                </li>
-
-                <li class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-4 flex items-start gap-3">
-                    <span class="text-xl mt-0.5">💰</span>
-                    <div>
-                        <h4 class="font-extrabold text-slate-900 mb-1">رسوم الشحن وضريبة القيمة المضافة</h4>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            رسوم الشحن موحدة <strong>28 ر.س</strong> لجميع مناطق المملكة (ومجانية تلقائياً عند طلب قطعتين أو أكثر). جميع الأسعار المعروضة نهائية وتشمل ضريبة القيمة المضافة (15%) المعتمدة في المملكة.
-                        </p>
-                    </div>
-                </li>
-
-                <li class="md:col-span-2 bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 flex items-start gap-3">
-                    <span class="text-xl mt-0.5">🛡️</span>
-                    <div>
-                        <h4 class="font-extrabold text-emerald-950 mb-1">سياسة الاستبدال والاسترجاع (ضمان 7 أيام)</h4>
-                        <p class="text-xs text-emerald-900/80 leading-relaxed">
-                            نضمن لك حق الاسترجاع أو الاستبدال خلال <strong>7 أيام</strong> من تاريخ الاستلام في حال وجود أي ملاحظة على المنتج، وفي حالة الاسترجاع يتم رد كامل المبلغ المدفوع مباشرة إلى حسابك البنكي بكل سهولة.
-                        </p>
-                    </div>
-                </li>
-            </ul>
         </section>
+
+        <!-- قسم تتبع الطلب برقم الطلب أو رقم الجوال -->
+        <section id="track-order-section" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                    <h2 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
+                        <span>📦</span>
+                        <span>تتبع حالة طلبك مباشرة</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 font-bold">أدخل رقم الطلب (مثال: KSA-123456) أو رقم الجوال المسجل في الطلب (05XXXXXXXX)</p>
+                </div>
+            </div>
+
+            <form id="track-form" class="flex flex-col sm:flex-row gap-2.5">
+                <input type="text" id="track-input" required placeholder="أدخل رقم الطلب أو رقم الجوال (05XXXXXXXX)..." dir="ltr" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-sm font-black text-right">
+                <button type="submit" id="track-btn" class="bg-slate-900 hover:bg-emerald-700 text-white font-black px-6 py-3 rounded-xl text-sm transition whitespace-nowrap">
+                    🔍 استعلام عن الطلب
+                </button>
+            </form>
+
+            <div id="track-results" class="space-y-3 hidden"></div>
+        </section>
+
+        <!-- قسم المنتجات الفرعية أسفل المنتج الأساسي -->
+        <section id="sub-products-section" class="hidden border-t border-slate-200 pt-8 space-y-5">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-black text-slate-900">🛍️ منتجات أخرى مميزة في متجرنا</h2>
+                    <p class="text-xs text-slate-500 font-bold">اضغط على أي منتج لمعاينته وطلبه فوراً بنفس سرعة التوصيل</p>
+                </div>
+            </div>
+            <div id="sub-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
     </main>
 
-    <!-- الفوتر -->
-    <footer class="bg-slate-900 text-slate-400 text-xs py-8 px-4 mt-12 text-center space-y-3">
-        <div class="flex justify-center gap-4 font-bold text-slate-300">
-            <button onclick="openTrackingModal()" class="hover:text-white">📦 تتبع طلبك</button>
-            <span>•</span>
-            <button onclick="openInquiryModal()" class="hover:text-white">💬 خدمة العملاء</button>
-            <span>•</span>
-            <a href="#order-form-section" class="hover:text-white">🛒 اطلب الآن</a>
-        </div>
-        <p>جميع الحقوق محفوظة © متجر الجودة السعودي — الدفع عند الاستلام لجميع مناطق المملكة 🇸🇦</p>
-    </footer>
-
-    <!-- شريط الشراء الثابت أسفل الجوال -->
-    <div class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 p-3 md:hidden z-40 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3">
-        <div>
-            <div class="flex items-center gap-1.5">
-                <span class="text-[11px] text-slate-500 font-bold">سعر العرض:</span>
-                <span id="mobile-sticky-old-price" class="text-xs text-red-500/80 line-through font-bold"></span>
-            </div>
-            <div id="mobile-sticky-price" class="text-lg font-black text-emerald-700">0 ر.س</div>
-        </div>
-        <a href="#order-form-section" id="mobile-sticky-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm px-6 py-3 rounded-xl shadow">
-            اطلب الحين 🛒
-        </a>
-    </div>
-
-    <!-- زر واتساب العائم -->
-    <a id="floating-whatsapp-btn" href="https://wa.me/201010266854" target="_blank" rel="noopener noreferrer" class="fixed bottom-20 md:bottom-6 left-4 z-40 bg-[#25D366] hover:bg-[#20bd5a] text-white px-4 py-3 rounded-full shadow-lg flex items-center gap-2 font-bold text-xs sm:text-sm transition transform hover:scale-105">
-        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-        <span>تواصل واتساب</span>
-    </a>
-
     <!-- نافذة نجاح الطلب -->
-    <div id="success-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-2xl space-y-4">
-            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto">✅</div>
+    <div id="success-modal" class="fixed inset-0 bg-slate-950/80 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl mx-auto">🎉</div>
             <h3 class="text-xl font-black text-slate-900">تم استلام طلبك بنجاح!</h3>
-            <p class="text-sm text-slate-600">شكراً لك، سيتواصل معك فريق خدمة العملاء قريباً لتأكيد الشحن.</p>
-            <div class="bg-slate-50 border border-dashed border-emerald-500 rounded-xl p-4">
-                <div class="text-xs text-slate-500 font-bold mb-1">رقم تتبع طلبك (احتفظ به):</div>
-                <div class="flex items-center justify-center gap-2">
-                    <span id="modal-order-id" class="text-xl font-black font-mono text-emerald-700">KSA-0000</span>
-                    <button onclick="copyOrderId()" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-lg">نسخ</button>
-                </div>
+            <p class="text-xs text-slate-600 leading-relaxed">شكراً لثقتك بنا. سيتواصل معك فريق خدمة العملاء عبر الواتساب أو الاتصال قريباً لتأكيد موعد التسليم.</p>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1">
+                <div class="text-slate-500 font-bold">رقم الطلب الخاص بك (احتفظ به لتتبع شحنتك):</div>
+                <div id="modal-order-id" class="font-mono font-black text-base text-emerald-700"></div>
+                <div id="modal-order-total" class="font-extrabold text-slate-800 pt-1"></div>
             </div>
-            <div class="flex gap-2 pt-2">
-                <button onclick="closeSuccessModal(); openTrackingModal(document.getElementById('modal-order-id').textContent);" class="flex-1 bg-emerald-600 text-white font-bold py-3 rounded-xl text-sm">📦 تتبع حالة الطلب</button>
-                <button onclick="closeSuccessModal()" class="flex-1 bg-slate-100 text-slate-700 font-bold py-3 rounded-xl text-sm">إغلاق</button>
-            </div>
+            <button onclick="closeSuccessModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-sm">
+                حسناً، العودة للمتجر
+            </button>
         </div>
     </div>
 
-    <!-- نافذة تتبع الطلب اللايف -->
-    <div id="tracking-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="font-black text-lg text-slate-900 flex items-center gap-2"><span>📦</span><span>تتبع حالة طلبك</span></h3>
-                <button onclick="closeTrackingModal()" class="text-slate-400 hover:text-slate-700 font-black text-xl">✕</button>
-            </div>
-            <form id="tracking-form" class="flex gap-2">
-                <input type="text" id="tracking-query" required placeholder="أدخل رقم الطلب (مثال: KSA-4821) أو رقم الجوال" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-sm font-bold">
-                <button type="submit" id="tracking-search-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm">بحث</button>
-            </form>
-            <div id="tracking-result" class="hidden pt-2"></div>
+    <!-- شريط سفلي ثابت للموبايل -->
+    <div class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 p-3 sm:hidden z-30 flex items-center justify-between gap-3 shadow-lg">
+        <div>
+            <div class="text-[10px] font-bold text-slate-500">الإجمالي شامل الشحن</div>
+            <div id="sticky-total" class="text-base font-black text-emerald-700">0 ر.س</div>
         </div>
-    </div>
-
-    <!-- نافذة الاستفسار السريع -->
-    <div id="inquiry-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="font-black text-lg text-slate-900">💬 أرسل استفسارك لخدمة العملاء</h3>
-                <button onclick="closeInquiryModal()" class="text-slate-400 hover:text-slate-700 font-black text-xl">✕</button>
-            </div>
-            <form id="inquiry-form" class="space-y-3">
-                <input type="text" id="inq-name" required placeholder="الاسم" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
-                <input type="tel" id="inq-phone" required placeholder="رقم الجوال (05xxxxxxxx)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
-                <textarea id="inq-msg" rows="3" required placeholder="اكتب سؤالك أو استفسارك هنا..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"></textarea>
-                <button type="submit" id="inq-submit-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm">إرسال الاستفسار</button>
-            </form>
+        <div class="flex items-center gap-2">
+            <a href="#track-order-section" class="bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs px-3 py-3 rounded-xl">
+                تتبع 📦
+            </a>
+            <a href="#order-form-section" class="bg-emerald-600 text-white font-black text-xs px-4 py-3 rounded-xl shadow">
+                اطلب الآن
+            </a>
         </div>
     </div>
 
@@ -394,387 +266,406 @@
             chatId: '1451842542'
         };
 
-        var SAUDI_STORE_CONFIG = {
-            currency: 'ر.س',
-            whatsappNumber: '201010266854',
-            flatShippingRate: 28,
-            freeShippingMinQty: 2,
-            SAUDI_CITIES: [
-                'الرياض', 'جدة', 'مكة المكرمة', 'المدينة المنورة',
-                'الدمام', 'الخبر', 'الظهران', 'الخرج',
-                'الطائف', 'بريدة', 'عنيزة', 'الجبيل', 'الأحساء', 'الهفوف',
-                'تبوك', 'خميس مشيط', 'أبها', 'حائل', 'ينبع',
-                'نجران', 'جازان', 'الباحة', 'سكاكا', 'عرعر', 'حفر الباطن'
-            ]
+        var ORDER_STATUS_MAP = {
+            pending: {
+                label: '⏳ قيد المراجعة والتجهيز',
+                step: 1,
+                badge: 'bg-amber-100 text-amber-800 border-amber-300'
+            },
+            confirmed: {
+                label: '✅ تم تأكيد الطلب وجاري التغليف',
+                step: 2,
+                badge: 'bg-blue-100 text-blue-800 border-blue-300'
+            },
+            out_for_delivery: {
+                label: '🚚 خرج للتسليم مع المندوب',
+                step: 3,
+                badge: 'bg-purple-100 text-purple-800 border-purple-300'
+            },
+            delivered: {
+                label: '🎉 تم التسليم بنجاح',
+                step: 4,
+                badge: 'bg-emerald-100 text-emerald-800 border-emerald-300'
+            },
+            returned: {
+                label: '↩️ مرتجع / ملغي',
+                step: 0,
+                badge: 'bg-red-100 text-red-800 border-red-300'
+            }
         };
 
         var dbBase = FIREBASE_DB_URL.replace(/\/$/, '');
+        var allProducts = [];
         var currentProduct = null;
-        var bundles = [];
-        var selectedBundle = null;
+        var selectedQty = 1;
 
         document.addEventListener('DOMContentLoaded', function() {
-            initCitiesDropdown();
-            start24HourCountdown();
-            loadProductFromFirebase();
+            loadStoreProducts();
+            document.getElementById('checkout-form').addEventListener('submit', submitCustomerOrder);
+            document.getElementById('track-form').addEventListener('submit', handleTrackOrder);
         });
 
-        async function loadProductFromFirebase() {
+        async function loadStoreProducts() {
             try {
-                var res = await fetch(dbBase + '/product.json');
+                var res = await fetch(dbBase + '/products.json');
                 var data = await res.json();
 
-                document.getElementById('loading-state').classList.add('hidden');
+                if (data) {
+                    allProducts = Object.keys(data).map(function(key) {
+                        var item = data[key];
+                        item.id = key;
+                        return item;
+                    });
+                } else {
+                    allProducts = [];
+                }
 
-                if (!data || !data.name) {
-                    document.getElementById('no-product-state').classList.remove('hidden');
+                if (allProducts.length === 0) {
+                    document.getElementById('loading-screen').innerHTML = '<p class="text-sm font-bold text-slate-500">المتجر قيد التحديث حالياً، يرجى العودة بعد قليل.</p>';
                     return;
                 }
 
-                currentProduct = data;
-                renderProductUI();
-                document.getElementById('product-content').classList.remove('hidden');
+                var primaryProd = allProducts.find(function(p) {
+                    return p.isPrimary;
+                }) || allProducts[0];
+                selectActiveProduct(primaryProd.id, false);
+
+                document.getElementById('loading-screen').classList.add('hidden');
+                document.getElementById('store-content').classList.remove('hidden');
             } catch (err) {
-                console.error('Error loading product:', err);
-                document.getElementById('loading-state').innerHTML = '<p class="text-red-600 font-bold">تعذر تحميل المنتج، تأكد من الاتصال بالإنترنت.</p>';
+                document.getElementById('loading-screen').innerHTML = '<p class="text-sm font-bold text-red-600">حدث خطأ في الاتصال، يرجى تحديث الصفحة.</p>';
             }
         }
 
-        function renderProductUI() {
-            var p = currentProduct;
-            var unitPrice = Number(p.price) || 149;
+        function selectActiveProduct(productId, shouldScroll) {
+            var found = allProducts.find(function(p) {
+                return p.id === productId;
+            });
+            if (!found) return;
 
-            // قراءة نسب الخصم التي حددها الأدمن من لوحة التحكم
-            var offerDiscountPct = (p.offerDiscount !== undefined && p.offerDiscount !== null) ? Number(p.offerDiscount) : 20;
-            var bundle2DiscountPct = (p.bundle2Discount !== undefined && p.bundle2Discount !== null) ? Number(p.bundle2Discount) : 0;
-            var bundle3DiscountPct = (p.bundle3Discount !== undefined && p.bundle3Discount !== null) ? Number(p.bundle3Discount) : 15;
+            currentProduct = found;
+            selectedQty = 1;
+            renderHeroProduct();
+            renderSubProducts();
 
-            var oldUnitPrice = unitPrice;
-            if (Number(p.oldPrice) > unitPrice) {
-                oldUnitPrice = Number(p.oldPrice);
-            } else if (offerDiscountPct > 0 && offerDiscountPct < 100) {
-                oldUnitPrice = Math.round(unitPrice / (1 - (offerDiscountPct / 100)));
+            if (shouldScroll) {
+                document.getElementById('hero-product-section').scrollIntoView({
+                    behavior: 'smooth'
+                });
             }
+        }
 
-            var actualDiscountPct = oldUnitPrice > unitPrice ? Math.round(((oldUnitPrice - unitPrice) / oldUnitPrice) * 100) : 0;
-
+        function renderHeroProduct() {
+            var p = currentProduct;
+            var price = Number(p.price) || 0;
+            var offerDisc = Number(p.offerDiscount) || 0;
+            var oldPrice = Number(p.oldPrice) || (offerDisc > 0 ? Math.round(price / (1 - (offerDisc / 100))) : 0);
             var stock = Number(p.stock) || 0;
-            var isProductFreeShipping = Boolean(p.freeShipping);
-            var images = (p.images && p.images.length > 0) ? p.images : ['https://placehold.co/600x600/065f46/fbbf24?text=صورة+المنتج'];
 
             document.getElementById('product-title').textContent = p.name;
-            document.getElementById('product-description').textContent = p.description || '';
+            document.getElementById('product-price').textContent = price + ' ر.س';
+            document.getElementById('product-old-price').textContent = oldPrice > price ? (oldPrice + ' ر.س') : '';
+            document.getElementById('product-desc').textContent = p.description || '';
 
-            // عرض السعر المشطوب قبل العرض والسعر بعد العرض بناءً على نسبة الأدمن
-            document.getElementById('direct-price-display').textContent = unitPrice + ' ' + SAUDI_STORE_CONFIG.currency;
-            if (actualDiscountPct > 0) {
-                document.getElementById('old-price-wrapper').classList.remove('hidden');
-                document.getElementById('price-divider').classList.remove('hidden');
-                document.getElementById('discount-percent-badge').classList.remove('hidden');
-                document.getElementById('direct-old-price-display').textContent = oldUnitPrice + ' ' + SAUDI_STORE_CONFIG.currency;
-                document.getElementById('discount-percent-badge').textContent = 'خصم ' + actualDiscountPct + '%';
-                document.getElementById('saved-money-text').textContent = 'وفّرت ' + (oldUnitPrice - unitPrice) + ' ' + SAUDI_STORE_CONFIG.currency;
-                document.getElementById('top-badge-pct').textContent = '🔥 عرض ' + actualDiscountPct + '%';
-                document.getElementById('card-timer-label').textContent = '⏳ ينتهي عرض الـ ' + actualDiscountPct + '% خلال:';
+            var badge = document.getElementById('discount-badge');
+            if (offerDisc > 0) {
+                badge.textContent = 'خصم ' + offerDisc + '% لفترة محدودة 🔥';
+                badge.classList.remove('hidden');
             } else {
-                document.getElementById('old-price-wrapper').classList.add('hidden');
-                document.getElementById('price-divider').classList.add('hidden');
-                document.getElementById('discount-percent-badge').classList.add('hidden');
-                document.getElementById('saved-money-text').textContent = 'سعر خاص مباشر';
-                document.getElementById('top-badge-pct').textContent = '🔥 عرض حصري';
-                document.getElementById('card-timer-label').textContent = '⏳ ينتهي العرض خلال:';
+                badge.classList.add('hidden');
             }
-
-            var cornerBadge = document.getElementById('free-shipping-corner-badge');
-            var topPromo = document.getElementById('top-promo-text');
-            if (isProductFreeShipping) {
-                cornerBadge.classList.remove('hidden');
-                topPromo.textContent = (actualDiscountPct > 0 ? 'خصم ' + actualDiscountPct + '% + ' : '') + 'توصيل مجاني لجميع مناطق المملكة! ينتهي العرض خلال:';
-            } else {
-                cornerBadge.classList.add('hidden');
-                topPromo.textContent = (actualDiscountPct > 0 ? 'خصم ' + actualDiscountPct + '% لفترة محدودة + ' : '') + 'توصيل مجاني عند طلب قطعتين! ينتهي العرض خلال:';
-            }
-
-            var waMsg = encodeURIComponent('السلام عليكم، عندي استفسار بخصوص (' + p.name + ')');
-            document.getElementById('floating-whatsapp-btn').href = 'https://wa.me/' + SAUDI_STORE_CONFIG.whatsappNumber + '?text=' + waMsg;
-
-            var mainImg = document.getElementById('main-product-img');
-            mainImg.src = images[0];
-            var thumbsContainer = document.getElementById('thumbnails-container');
-            thumbsContainer.innerHTML = '';
-            images.forEach(function(src, idx) {
-                var btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'rounded-lg overflow-hidden border-2 aspect-square ' + (idx === 0 ? 'border-emerald-600' : 'border-transparent opacity-75 hover:opacity-100');
-                btn.innerHTML = '<img src="' + src + '" class="w-full h-full object-cover">';
-                btn.onclick = function() {
-                    mainImg.src = src;
-                    Array.from(thumbsContainer.children).forEach(function(c) {
-                        c.classList.replace('border-emerald-600', 'border-transparent');
-                    });
-                    btn.classList.replace('border-transparent', 'border-emerald-600');
-                    btn.classList.remove('opacity-75');
-                };
-                thumbsContainer.appendChild(btn);
-            });
 
             var stockBadge = document.getElementById('stock-badge');
-            var stockText = document.getElementById('stock-counter-text');
-            var submitBtn = document.getElementById('submit-btn');
-            var directBtn = document.getElementById('direct-order-btn');
-
-            if (stock <= 0) {
-                stockBadge.textContent = 'نفدت الكمية ❌';
-                stockBadge.className = 'absolute top-3 right-3 bg-slate-800 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow';
-                stockText.textContent = 'نعتذر، نفدت الكمية المتاحة حالياً!';
-                stockText.className = 'text-xs font-bold text-red-600';
-                submitBtn.disabled = true;
-                submitBtn.innerHTML = '<span>نفدت الكمية حالياً</span>';
-                directBtn.classList.add('pointer-events-none', 'opacity-50');
-                directBtn.innerHTML = '<span>نفدت الكمية حالياً</span>';
+            var submitBtn = document.getElementById('submit-order-btn');
+            if (stock > 0) {
+                stockBadge.textContent = 'متوفر في المخزون (' + stock + ' قطع متبقية)';
+                stockBadge.className = 'bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-lg';
+                submitBtn.disabled = false;
+                submitBtn.textContent = '✅ تأكيد الطلب الآن (الدفع عند الاستلام)';
             } else {
-                var discountPrefix = actualDiscountPct > 0 ? ('خصم ' + actualDiscountPct + '% • ') : '';
-                stockBadge.textContent = stock <= 10 ? (discountPrefix + 'متبقي ' + stock + ' قطع 🔥') : (actualDiscountPct > 0 ? 'عرض خاص • خصم ' + actualDiscountPct + '% 🔥' : 'متوفر في المخزون 🇸🇦');
-                stockText.textContent = stock <= 15 ? ('⚡ سارع بالطلب قبل انتهاء الـ 24 ساعة — متبقي ' + stock + ' قطع فقط!') : '✅ متوفر وجاهز للشحن الفوري';
+                stockBadge.textContent = 'نفدت الكمية مؤقتاً';
+                stockBadge.className = 'bg-red-50 text-red-700 border border-red-200 px-2.5 py-1 rounded-lg';
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'نفدت الكمية حالياً';
             }
 
-            var oneUnitSub = isProductFreeShipping ?
-                (actualDiscountPct > 0 ? 'شامل خصم ' + actualDiscountPct + '% + توصيل مجاني 🎉' : 'توصيل مجاني لجميع مناطق المملكة 🎉') :
-                (actualDiscountPct > 0 ? 'شامل خصم ' + actualDiscountPct + '% (الشحن الموحد 28 ر.س)' : 'الشحن الموحد 28 ر.س لجميع المدن');
-            var oneUnitBadge = isProductFreeShipping ?
-                (actualDiscountPct > 0 ? 'خصم ' + actualDiscountPct + '% + شحن مجاني' : 'توصيل مجاني') :
-                (actualDiscountPct > 0 ? 'خصم ' + actualDiscountPct + '%' : '');
+            var imgs = (p.images && p.images.length > 0) ? p.images : ['https://placehold.co/600x600?text=Product'];
+            document.getElementById('main-product-img').src = imgs[0];
+            document.getElementById('thumbnails-row').innerHTML = imgs.map(function(src, idx) {
+                return '<button type="button" onclick="document.getElementById(\'main-product-img\').src=\'' + src + '\'" class="aspect-square rounded-xl overflow-hidden border-2 ' + (idx === 0 ? 'border-emerald-600' : 'border-slate-200') + ' bg-white">' +
+                    '<img src="' + src + '" class="w-full h-full object-cover">' +
+                    '</button>';
+            }).join('');
 
-            // 1. قطعة واحدة
-            bundles = [{
-                id: 'b1',
-                qty: 1,
-                title: 'قطعة واحدة',
-                subtitle: oneUnitSub,
-                oldPrice: oldUnitPrice,
-                price: unitPrice,
-                badge: oneUnitBadge
-            }];
-
-            // 2. قطعتين (حسب نسبة خصم الأدمن لباقة القطعتين + توصيل مجاني)
-            if (stock >= 2 || stock === 0) {
-                var twoOldPrice = oldUnitPrice * 2;
-                var twoBasePrice = unitPrice * 2;
-                var twoPrice = bundle2DiscountPct > 0 ? Math.round(twoBasePrice * (1 - bundle2DiscountPct / 100)) : twoBasePrice;
-                var twoSaved = twoBasePrice - twoPrice;
-                var twoSub = bundle2DiscountPct > 0 ?
-                    'خصم ' + bundle2DiscountPct + '% إضافي (وفّرت ' + twoSaved + ' ر.س) + توصيل مجاني!' :
-                    'توصيل مجاني لجميع مناطق المملكة (وفّرت 28 ر.س شحن!)';
-                var twoBadge = bundle2DiscountPct > 0 ? ('خصم ' + bundle2DiscountPct + '% + شحن مجاني') : 'توصيل مجاني';
-
-                bundles.push({
-                    id: 'b2',
-                    qty: 2,
-                    title: 'قطعتين (الأكثر طلباً 🔥)',
-                    subtitle: twoSub,
-                    oldPrice: twoOldPrice,
-                    price: twoPrice,
-                    badge: twoBadge
-                });
-            }
-
-            // 3. 3 قطع (حسب نسبة خصم الأدمن لباقة الـ 3 قطع + توصيل مجاني)
-            if (stock >= 3 || stock === 0) {
-                var threeOldPrice = oldUnitPrice * 3;
-                var threeBasePrice = unitPrice * 3;
-                var threePrice = bundle3DiscountPct > 0 ? Math.round(threeBasePrice * (1 - bundle3DiscountPct / 100)) : threeBasePrice;
-                var threeSaved = threeBasePrice - threePrice;
-                var threeSub = bundle3DiscountPct > 0 ?
-                    'خصم ' + bundle3DiscountPct + '% إضافي (وفّرت ' + threeSaved + ' ر.س) + توصيل مجاني!' :
-                    'توصيل مجاني لجميع مناطق المملكة (وفّرت 28 ر.س شحن!)';
-                var threeBadge = bundle3DiscountPct > 0 ? ('خصم ' + bundle3DiscountPct + '% + شحن مجاني') : 'توصيل مجاني';
-
-                bundles.push({
-                    id: 'b3',
-                    qty: 3,
-                    title: '3 قطع (عرض التوفير)',
-                    subtitle: threeSub,
-                    oldPrice: threeOldPrice,
-                    price: threePrice,
-                    badge: threeBadge
-                });
-            }
-
-            selectedBundle = bundles[0];
-            renderBundlesUI();
+            renderBundles();
             updateOrderSummary();
         }
 
-        function renderBundlesUI() {
+        function calculateBundlePricing(qty) {
+            var p = currentProduct;
+            var unitPrice = Number(p.price) || 0;
+            var baseShipping = p.shippingFee !== undefined ? Number(p.shippingFee) : 28;
+            var disc = 0;
+            var isFreeShip = false;
+
+            if (qty === 1) {
+                disc = 0;
+                isFreeShip = Boolean(p.freeShipping1);
+            } else if (qty === 2) {
+                disc = Number(p.bundle2Discount) || 0;
+                isFreeShip = Boolean(p.freeShipping2);
+            } else if (qty === 3) {
+                disc = Number(p.bundle3Discount) || 0;
+                isFreeShip = Boolean(p.freeShipping3);
+            }
+
+            var rawSubtotal = unitPrice * qty;
+            var subtotal = Math.round(rawSubtotal * (1 - (disc / 100)));
+            var shippingFee = isFreeShip ? 0 : baseShipping;
+            var total = subtotal + shippingFee;
+
+            return {
+                qty: qty,
+                disc: disc,
+                isFreeShip: isFreeShip,
+                subtotal: subtotal,
+                shippingFee: shippingFee,
+                total: total
+            };
+        }
+
+        function renderBundles() {
             var container = document.getElementById('bundles-container');
-            container.innerHTML = '';
-            bundles.forEach(function(b) {
-                var isSelected = b.id === selectedBundle.id;
-                var card = document.createElement('div');
-                card.className = 'p-3.5 rounded-xl border-2 cursor-pointer transition flex items-center justify-between gap-2 ' + (isSelected ? 'border-emerald-600 bg-emerald-50/60' : 'border-slate-200 hover:border-emerald-300');
-                card.onclick = function() {
-                    selectedBundle = b;
-                    renderBundlesUI();
-                    updateOrderSummary();
-                };
-                var badgeHtml = b.badge ? '<span class="bg-amber-400 text-emerald-950 text-[10px] font-black px-2 py-0.5 rounded-full">' + b.badge + '</span>' : '';
-                var dotHtml = isSelected ? '<div class="w-2.5 h-2.5 rounded-full bg-emerald-600"></div>' : '';
-                var oldPriceHtml = b.oldPrice > b.price ?
-                    '<div class="text-xs font-bold text-red-500/80 line-through">' + b.oldPrice + ' ' + SAUDI_STORE_CONFIG.currency + '</div>' :
-                    '';
+            var options = [{
+                qty: 1,
+                title: 'قطعة واحدة (1)',
+                tag: ''
+            }, {
+                qty: 2,
+                title: 'قطعتين (2) — عرض التوفير',
+                tag: 'الأكثر اختياراً'
+            }, {
+                qty: 3,
+                title: '3 قطع (3) — باقة العائلة والأصدقاء',
+                tag: 'أفضل قيمة'
+            }];
 
-                card.innerHTML = '<div class="flex items-center gap-3">' +
-                    '<div class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ' + (isSelected ? 'border-emerald-600' : 'border-slate-300') + '">' + dotHtml + '</div>' +
+            container.innerHTML = options.map(function(opt) {
+                var calc = calculateBundlePricing(opt.qty);
+                var isSelected = (selectedQty === opt.qty);
+                var shipText = calc.isFreeShip ? '🚚 توصيل مجاني' : ('+ ' + calc.shippingFee + ' ر.س شحن');
+                var discText = calc.disc > 0 ? (' (خصم إضافي ' + calc.disc + '%)') : '';
+
+                return '<div onclick="selectQty(' + opt.qty + ')" class="cursor-pointer rounded-xl p-3.5 border-2 transition flex items-center justify-between ' +
+                    (isSelected ? 'border-emerald-600 bg-emerald-50/60' : 'border-slate-200 hover:border-slate-300 bg-white') + '">' +
+                    '<div class="flex items-center gap-3">' +
+                    '<div class="w-5 h-5 rounded-full border-2 flex items-center justify-center ' + (isSelected ? 'border-emerald-600' : 'border-slate-300') + '">' +
+                    (isSelected ? '<div class="w-2.5 h-2.5 rounded-full bg-emerald-600"></div>' : '') +
+                    '</div>' +
                     '<div>' +
-                    '<div class="font-extrabold text-sm text-slate-900 flex flex-wrap items-center gap-1.5"><span>' + b.title + '</span>' + badgeHtml + '</div>' +
-                    '<div class="text-xs text-slate-500 font-semibold">' + b.subtitle + '</div>' +
+                    '<div class="font-black text-xs sm:text-sm text-slate-900 flex items-center gap-1.5 flex-wrap">' +
+                    '<span>' + opt.title + '</span>' +
+                    (opt.tag ? '<span class="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full">' + opt.tag + '</span>' : '') +
+                    '</div>' +
+                    '<div class="text-[11px] font-bold ' + (calc.isFreeShip ? 'text-emerald-700' : 'text-slate-500') + ' mt-0.5">' +
+                    shipText + discText +
                     '</div>' +
                     '</div>' +
-                    '<div class="text-left whitespace-nowrap">' +
-                    oldPriceHtml +
-                    '<div class="font-black text-emerald-700 text-base">' + b.price + ' ' + SAUDI_STORE_CONFIG.currency + '</div>' +
+                    '</div>' +
+                    '<div class="text-left">' +
+                    '<div class="font-black text-sm sm:text-base text-emerald-700">' + calc.subtotal + ' ر.س</div>' +
+                    '</div>' +
                     '</div>';
-                container.appendChild(card);
-            });
+            }).join('');
         }
 
-        function initCitiesDropdown() {
-            var select = document.getElementById('customer-city');
-            SAUDI_STORE_CONFIG.SAUDI_CITIES.forEach(function(city) {
-                var opt = document.createElement('option');
-                opt.value = city;
-                opt.textContent = city;
-                select.appendChild(opt);
-            });
-            select.addEventListener('change', updateOrderSummary);
-        }
-
-        function isFreeShippingActive() {
-            if (!selectedBundle) return false;
-            var productFree = currentProduct && Boolean(currentProduct.freeShipping);
-            return productFree || (selectedBundle.qty >= SAUDI_STORE_CONFIG.freeShippingMinQty);
+        function selectQty(qty) {
+            selectedQty = qty;
+            renderBundles();
+            updateOrderSummary();
         }
 
         function updateOrderSummary() {
-            if (!selectedBundle) return;
-            var freeShip = isFreeShippingActive();
-            var shippingFee = freeShip ? 0 : SAUDI_STORE_CONFIG.flatShippingRate;
+            var calc = calculateBundlePricing(selectedQty);
+            document.getElementById('summary-qty').textContent = calc.qty;
+            document.getElementById('summary-subtotal').textContent = calc.subtotal + ' ر.س';
+            document.getElementById('summary-shipping').textContent = calc.isFreeShip ? 'مجاني 🎁' : (calc.shippingFee + ' ر.س');
+            document.getElementById('summary-total').textContent = calc.total + ' ر.س';
+            document.getElementById('sticky-total').textContent = calc.total + ' ر.س';
 
-            if (freeShip) {
-                document.getElementById('summary-shipping-price').innerHTML = '<span class="text-emerald-600 font-extrabold">مجاني (0 ر.س) 🎉</span>';
+            var shipPill = document.getElementById('shipping-pill');
+            if (calc.isFreeShip) {
+                shipPill.textContent = '🚚 توصيل مجاني';
+                shipPill.className = 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800';
             } else {
-                document.getElementById('summary-shipping-price').textContent = shippingFee + ' ' + SAUDI_STORE_CONFIG.currency;
+                shipPill.textContent = 'شحن ' + calc.shippingFee + ' ر.س';
+                shipPill.className = 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700';
             }
-
-            var total = selectedBundle.price + shippingFee;
-            var oldTotal = selectedBundle.oldPrice + shippingFee;
-
-            if (selectedBundle.oldPrice > selectedBundle.price) {
-                document.getElementById('summary-old-row').classList.remove('hidden');
-                document.getElementById('summary-old-price').textContent = selectedBundle.oldPrice + ' ' + SAUDI_STORE_CONFIG.currency;
-                document.getElementById('mobile-sticky-old-price').textContent = oldTotal + ' ' + SAUDI_STORE_CONFIG.currency;
-            } else {
-                document.getElementById('summary-old-row').classList.add('hidden');
-                document.getElementById('mobile-sticky-old-price').textContent = '';
-            }
-
-            document.getElementById('summary-bundle-price').textContent = selectedBundle.price + ' ' + SAUDI_STORE_CONFIG.currency;
-            document.getElementById('summary-total-price').textContent = total + ' ' + SAUDI_STORE_CONFIG.currency;
-            document.getElementById('mobile-sticky-price').textContent = total + ' ' + SAUDI_STORE_CONFIG.currency;
         }
 
-        function normalizeSaudiPhone(raw) {
-            var digits = raw.replace(/\D/g, '');
-            if (digits.indexOf('00966') === 0) digits = '0' + digits.slice(5);
-            else if (digits.indexOf('966') === 0) digits = '0' + digits.slice(3);
-            else if (digits.indexOf('5') === 0 && digits.length === 9) digits = '0' + digits;
-            return /^05\d{8}$/.test(digits) ? digits : null;
-        }
-
-        document.getElementById('cod-order-form').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            if (!currentProduct || Number(currentProduct.stock) <= 0) {
-                alert('عذراً، نفدت الكمية المتاحة من هذا المنتج.');
-                return;
-            }
-
-            var name = document.getElementById('customer-name').value.trim();
-            var rawPhone = document.getElementById('customer-phone').value.trim();
-            var city = document.getElementById('customer-city').value;
-            var address = document.getElementById('customer-address').value.trim();
-
-            var normalizedPhone = normalizeSaudiPhone(rawPhone);
-            var phoneErr = document.getElementById('phone-error');
-            if (!normalizedPhone) {
-                phoneErr.classList.remove('hidden');
-                return;
-            }
-            phoneErr.classList.add('hidden');
-
-            var btn = document.getElementById('submit-btn');
-            var originalText = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<span>جاري تأكيد طلبك... ⏳</span>';
-
-            var latestStock = Number(currentProduct.stock);
-            try {
-                var stockRes = await fetch(dbBase + '/product/stock.json');
-                var freshStock = await stockRes.json();
-                if (freshStock !== null) latestStock = Number(freshStock);
-            } catch (err) {}
-
-            if (latestStock < selectedBundle.qty) {
-                alert('عذراً، الكمية المتاحة حالياً في المخزون هي (' + latestStock + ') قطعة فقط.');
-                btn.disabled = false;
-                btn.innerHTML = originalText;
-                await loadProductFromFirebase();
-                return;
-            }
-
-            var freeShip = isFreeShippingActive();
-            var shippingFee = freeShip ? 0 : SAUDI_STORE_CONFIG.flatShippingRate;
-            var total = selectedBundle.price + shippingFee;
-            var orderId = 'KSA-' + Math.floor(1000 + Math.random() * 9000);
-            var now = new Date();
-            var formattedOrderTime = now.toLocaleString('ar-SA', {
-                timeZone: 'Asia/Riyadh',
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit',
-                hour: '2-digit',
-                minute: '2-digit',
-                hour12: true
+        function renderSubProducts() {
+            var subProducts = allProducts.filter(function(p) {
+                return p.id !== currentProduct.id;
             });
+            var section = document.getElementById('sub-products-section');
+            var grid = document.getElementById('sub-products-grid');
 
-            var newStock = Math.max(0, latestStock - selectedBundle.qty);
+            if (subProducts.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            section.classList.remove('hidden');
+            grid.innerHTML = subProducts.map(function(prod) {
+                var img = (prod.images && prod.images.length > 0) ? prod.images[0] : 'https://placehold.co/400x400?text=Product';
+                var offerDisc = Number(prod.offerDiscount) || 0;
+                var freeShipBadge = prod.freeShipping1 ? '<span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">توصيل مجاني</span>' : '';
+
+                return '<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">' +
+                    '<div class="relative aspect-square bg-slate-100">' +
+                    (offerDisc > 0 ? '<span class="absolute top-2.5 right-2.5 bg-red-600 text-white text-[10px] font-black px-2.5 py-1 rounded-full">خصم ' + offerDisc + '%</span>' : '') +
+                    '<img src="' + img + '" alt="' + prod.name + '" class="w-full h-full object-cover">' +
+                    '</div>' +
+                    '<div class="p-4 flex-1 flex flex-col justify-between space-y-3">' +
+                    '<div>' +
+                    '<h3 class="font-black text-sm text-slate-900 line-clamp-2">' + prod.name + '</h3>' +
+                    '<p class="text-xs text-slate-500 line-clamp-2 mt-1">' + (prod.description || '') + '</p>' +
+                    '</div>' +
+                    '<div class="space-y-2.5 pt-2 border-t border-slate-100">' +
+                    '<div class="flex items-center justify-between">' +
+                    '<span class="text-lg font-black text-emerald-700">' + prod.price + ' ر.س</span>' +
+                    freeShipBadge +
+                    '</div>' +
+                    '<button type="button" onclick="selectActiveProduct(\'' + prod.id + '\', true)" ' +
+                    'class="w-full bg-slate-900 hover:bg-emerald-700 text-white font-black py-2.5 rounded-xl text-xs transition">' +
+                    '🛒 معاينة وطلب هذا المنتج' +
+                    '</button>' +
+                    '</div>' +
+                    '</div>' +
+                    '</div>';
+            }).join('');
+        }
+
+        async function handleTrackOrder(e) {
+            e.preventDefault();
+            var query = document.getElementById('track-input').value.trim().toUpperCase();
+            var resultsBox = document.getElementById('track-results');
+            var btn = document.getElementById('track-btn');
+
+            if (!query) return;
+            btn.disabled = true;
+            btn.textContent = 'جاري البحث... ⏳';
+            resultsBox.classList.remove('hidden');
+            resultsBox.innerHTML = '<div class="text-xs font-bold text-slate-500 py-3">جاري البحث عن طلبك...</div>';
+
+            try {
+                var res = await fetch(dbBase + '/orders.json');
+                var data = await res.json();
+                var ordersList = data ? Object.values(data) : [];
+
+                var matched = ordersList.filter(function(o) {
+                    var oId = (o.orderId || '').toUpperCase();
+                    var oPhone = (o.phone || '').trim();
+                    return oId === query || oPhone === query;
+                }).sort(function(a, b) {
+                    return new Date(b.createdAt) - new Date(a.createdAt);
+                });
+
+                if (matched.length === 0) {
+                    resultsBox.innerHTML = '<div class="bg-red-50 border border-red-200 text-red-700 text-xs font-bold p-4 rounded-xl">❌ لم يتم العثور على طلبات مطابقة لـ "' + query + '". تأكد من إدخال رقم الطلب أو رقم الجوال الصحيح.</div>';
+                } else {
+                    resultsBox.innerHTML = matched.map(function(o) {
+                        var st = ORDER_STATUS_MAP[o.status] || ORDER_STATUS_MAP.pending;
+                        var step = st.step;
+                        var progressHtml = '';
+
+                        if (step > 0) {
+                            progressHtml = '<div class="grid grid-cols-4 gap-1.5 pt-2 text-[10px] font-extrabold text-center">' +
+                                '<div class="p-1.5 rounded-lg ' + (step >= 1 ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500') + '">1. قيد المراجعة</div>' +
+                                '<div class="p-1.5 rounded-lg ' + (step >= 2 ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500') + '">2. تم التأكيد</div>' +
+                                '<div class="p-1.5 rounded-lg ' + (step >= 3 ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500') + '">3. خرج للتسليم</div>' +
+                                '<div class="p-1.5 rounded-lg ' + (step >= 4 ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500') + '">4. تم التسليم</div>' +
+                                '</div>';
+                        }
+
+                        return '<div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">' +
+                            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                            '<div class="font-mono font-black text-sm text-emerald-700">' + o.orderId + '</div>' +
+                            '<span class="text-xs font-extrabold px-3 py-1 rounded-full border ' + st.badge + '">' + st.label + '</span>' +
+                            '</div>' +
+                            '<div class="text-xs text-slate-700 font-bold">' +
+                            'المنتج: <span class="text-slate-900">' + (o.productTitle || '') + ' (' + o.qty + ' قطعة)</span> • الإجمالي: <span class="text-emerald-700 font-black">' + o.total + ' ر.س</span>' +
+                            '</div>' +
+                            '<div class="text-[11px] text-slate-500 font-bold">العنوان: ' + o.city + ' - ' + o.address + '</div>' +
+                            progressHtml +
+                            '</div>';
+                    }).join('');
+                }
+            } catch (err) {
+                resultsBox.innerHTML = '<div class="bg-red-50 text-red-700 text-xs font-bold p-3 rounded-xl">❌ تعذر الاتصال بقاعدة البيانات حالياً، حاول مرة أخرى.</div>';
+            }
+
+            btn.disabled = false;
+            btn.textContent = '🔍 استعلام عن الطلب';
+        }
+
+        async function submitCustomerOrder(e) {
+            e.preventDefault();
+            var errEl = document.getElementById('form-error');
+            errEl.classList.add('hidden');
+
+            var name = document.getElementById('cust-name').value.trim();
+            var phone = document.getElementById('cust-phone').value.trim();
+            var city = document.getElementById('cust-city').value;
+            var address = document.getElementById('cust-address').value.trim();
+
+            if (!/^05\d{8}$/.test(phone)) {
+                errEl.textContent = '⚠️ يرجى إدخال رقم جوال سعودي صحيح مكون من 10 أرقام ويبدأ بـ 05';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            var btn = document.getElementById('submit-order-btn');
+            btn.disabled = true;
+            btn.textContent = 'جاري تسجيل طلبك... ⏳';
+
+            var calc = calculateBundlePricing(selectedQty);
+            var orderId = 'KSA-' + Math.floor(100000 + Math.random() * 900000);
+            var now = new Date();
+            var formattedTime = now.toLocaleString('ar-SA', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+            });
 
             var orderData = {
                 orderId: orderId,
+                productId: currentProduct.id,
+                productTitle: currentProduct.name,
+                qty: calc.qty,
+                subtotal: calc.subtotal,
+                shippingFee: calc.shippingFee,
+                total: calc.total,
                 customerName: name,
-                phone: normalizedPhone,
+                phone: phone,
                 city: city,
                 address: address,
-                productTitle: currentProduct.name,
-                bundleTitle: selectedBundle.title,
-                qty: selectedBundle.qty,
-                bundlePrice: selectedBundle.price,
-                shippingFee: shippingFee,
-                total: total,
                 status: 'pending',
                 createdAt: now.toISOString(),
-                orderTimeFormatted: formattedOrderTime
+                orderTimeFormatted: formattedTime
             };
 
             try {
-                await fetch(dbBase + '/orders/' + orderId + '.json', {
+                var res = await fetch(dbBase + '/orders/' + orderId + '.json', {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify(orderData)
                 });
+                if (!res.ok) throw new Error('Order failed');
 
-                await fetch(dbBase + '/product.json', {
+                var newStock = Math.max(0, (Number(currentProduct.stock) || 0) - calc.qty);
+                await fetch(dbBase + '/products/' + currentProduct.id + '.json', {
                     method: 'PATCH',
                     headers: {
                         'Content-Type': 'application/json'
@@ -783,253 +674,43 @@
                         stock: newStock
                     })
                 });
-            } catch (err) {
-                console.error('Firebase error:', err);
-            }
 
-            var waClientLink = 'https://wa.me/966' + normalizedPhone.slice(1);
-            var tgMessage = '🔔 <b>طلب شراء جديد (الدفع عند الاستلام)</b>\n' +
-                '━━━━━━━━━━━━━━━━━━\n' +
-                '🆔 <b>رقم الطلب:</b> <code>' + orderId + '</code>\n' +
-                '🕒 <b>وقت الطلب:</b> ' + formattedOrderTime + '\n\n' +
-                '👤 <b>بيانات العميل:</b>\n' +
-                '• <b>الاسم:</b> ' + name + '\n' +
-                '• <b>رقم الجوال:</b> <code>' + normalizedPhone + '</code>\n' +
-                '• <b>واتساب مباشر:</b> <a href="' + waClientLink + '">اضغط لمراسلة العميل</a>\n\n' +
-                '📍 <b>عنوان التوصيل بالتفصيل:</b>\n' +
-                '• <b>المدينة:</b> ' + city + '\n' +
-                '• <b>الحي والشارع:</b> ' + address + '\n\n' +
-                '🛍️ <b>تفاصيل المنتج والأسعار:</b>\n' +
-                '• <b>المنتج:</b> ' + currentProduct.name + '\n' +
-                '• <b>الكمية / الباقة:</b> ' + selectedBundle.title + ' (' + selectedBundle.qty + ' قطعة)\n' +
-                '• <b>سعر المنتج:</b> ' + selectedBundle.price + ' ر.س\n' +
-                '• <b>رسوم التوصيل:</b> ' + (shippingFee === 0 ? 'مجاني (0 ر.س)' : shippingFee + ' ر.س') + '\n' +
-                '💰 <b>الإجمالي المطلوب تحصيله:</b> <b>' + total + ' ر.س</b>\n\n' +
-                '📦 <b>المخزون المتبقي بعد الطلب:</b> ' + newStock + ' قطعة\n' +
-                '━━━━━━━━━━━━━━━━━━\n' +
-                '📌 <i>حالة الطلب الحالية: قيد المراجعة</i>';
+                var tgMsg = '🛍️ <b>طلب جديد من متجر السعودية!</b>\n' +
+                    '• <b>رقم الطلب:</b> <code>' + orderId + '</code>\n' +
+                    '• <b>المنتج:</b> ' + currentProduct.name + ' (' + calc.qty + ' قطعة)\n' +
+                    '• <b>الإجمالي:</b> ' + calc.total + ' ر.س (شحن: ' + calc.shippingFee + ' ر.س)\n' +
+                    '• <b>العميل:</b> ' + name + '\n' +
+                    '• <b>الجوال:</b> <code>' + phone + '</code>\n' +
+                    '• <b>المدينة:</b> ' + city + ' - ' + address;
 
-            try {
-                await fetch('https://api.telegram.org/bot' + TELEGRAM_CONFIG.botToken + '/sendMessage', {
+                fetch('https://api.telegram.org/bot' + TELEGRAM_CONFIG.botToken + '/sendMessage', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
                         chat_id: TELEGRAM_CONFIG.chatId,
-                        text: tgMessage,
-                        parse_mode: 'HTML',
-                        disable_web_page_preview: true
-                    })
-                });
-            } catch (err) {
-                console.error('Telegram error:', err);
-            }
-
-            btn.disabled = false;
-            btn.innerHTML = originalText;
-            document.getElementById('cod-order-form').reset();
-
-            await loadProductFromFirebase();
-
-            document.getElementById('modal-order-id').textContent = orderId;
-            document.getElementById('success-modal').classList.replace('hidden', 'flex');
-        });
-
-        function openTrackingModal(prefillId) {
-            document.getElementById('tracking-modal').classList.replace('hidden', 'flex');
-            if (prefillId) {
-                document.getElementById('tracking-query').value = prefillId;
-                searchOrderStatus(prefillId);
-            }
-        }
-
-        function closeTrackingModal() {
-            document.getElementById('tracking-modal').classList.replace('flex', 'hidden');
-        }
-
-        document.getElementById('tracking-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            var q = document.getElementById('tracking-query').value.trim();
-            if (q) searchOrderStatus(q);
-        });
-
-        async function searchOrderStatus(query) {
-            var resultBox = document.getElementById('tracking-result');
-            var btn = document.getElementById('tracking-search-btn');
-            btn.disabled = true;
-            btn.textContent = '...';
-            resultBox.classList.remove('hidden');
-            resultBox.innerHTML = '<div class="text-center py-4 text-sm text-slate-500 font-bold">جاري البحث عن بيانات الطلب... ⏳</div>';
-
-            var ordersMap = {};
-            try {
-                var res = await fetch(dbBase + '/orders.json');
-                if (res.ok) ordersMap = (await res.json()) || {};
-            } catch (e) {}
-
-            btn.disabled = false;
-            btn.textContent = 'بحث';
-
-            var cleanQuery = query.toUpperCase().trim();
-            var normPhoneQuery = normalizeSaudiPhone(query);
-            var matched = Object.values(ordersMap).reverse().find(function(o) {
-                return (o.orderId && o.orderId.toUpperCase() === cleanQuery) ||
-                    (normPhoneQuery && o.phone === normPhoneQuery);
-            });
-
-            if (!matched) {
-                resultBox.innerHTML = '<div class="bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl text-center text-sm font-bold">عذراً، لم يتم العثور على طلب مطابق لـ "' + query + '".</div>';
-                return;
-            }
-            renderTrackingTimeline(matched);
-        }
-
-        function renderTrackingTimeline(order) {
-            var resultBox = document.getElementById('tracking-result');
-            if (order.status === 'returned') {
-                resultBox.innerHTML = '<div class="bg-red-50 border-2 border-red-200 p-4 rounded-xl space-y-2 text-right">' +
-                    '<div class="flex items-center justify-between">' +
-                    '<span class="font-black text-red-800 text-base">⚠️ حالة الطلب: مرتجع</span>' +
-                    '<span class="font-mono text-xs bg-red-100 text-red-800 px-2 py-1 rounded font-bold">' + order.orderId + '</span>' +
-                    '</div>' +
-                    '<p class="text-xs text-red-700 leading-relaxed">تعذر تسليم هذا الطلب أو تم إرجاعه للمستودع. تواصل معنا لإعادة جدولة التوصيل.</p>' +
-                    '<a href="https://wa.me/' + SAUDI_STORE_CONFIG.whatsappNumber + '?text=' + encodeURIComponent('مرحباً، بخصوص الطلب المرتجع رقم: ' + order.orderId) + '" target="_blank" class="inline-block mt-2 bg-red-600 text-white text-xs font-bold px-4 py-2 rounded-lg">تواصل مع الدعم</a>' +
-                    '</div>';
-                return;
-            }
-
-            var steps = [{
-                key: 'pending',
-                label: 'قيد المراجعة',
-                desc: 'تم استلام طلبك وجاري تأكيده'
-            }, {
-                key: 'confirmed',
-                label: 'تمت المراجعة وتأكيد الطلب',
-                desc: 'تم تجهيز طلبك وتسليمه لشركة الشحن'
-            }, {
-                key: 'out_for_delivery',
-                label: 'خرج للتسليم',
-                desc: 'المندوب في طريقه إليك الآن'
-            }, {
-                key: 'delivered',
-                label: 'تم التسليم',
-                desc: 'تم تسليم الطلب بنجاح، نتمنى لك تجربة رائعة!'
-            }];
-            var currentIdx = Math.max(0, steps.findIndex(function(s) {
-                return s.key === order.status;
-            }));
-
-            var stepsHtml = steps.map(function(step, index) {
-                var isDone = index <= currentIdx;
-                var isCurrent = index === currentIdx;
-                var lineHtml = index < steps.length - 1 ? '<div class="w-0.5 h-7 ' + (index < currentIdx ? 'bg-emerald-600' : 'bg-slate-200') + '"></div>' : '';
-                return '<div class="flex items-start gap-3">' +
-                    '<div class="flex flex-col items-center">' +
-                    '<div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black ' + (isDone ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500') + '">' + (isDone ? '✓' : (index + 1)) + '</div>' +
-                    lineHtml +
-                    '</div>' +
-                    '<div class="pb-2">' +
-                    '<div class="text-sm font-extrabold ' + (isCurrent ? 'text-emerald-700' : (isDone ? 'text-slate-900' : 'text-slate-400')) + '">' + step.label + '</div>' +
-                    '<div class="text-[11px] text-slate-500">' + step.desc + '</div>' +
-                    '</div>' +
-                    '</div>';
-            }).join('');
-
-            resultBox.innerHTML = '<div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-4">' +
-                '<div class="flex items-center justify-between border-b border-slate-200 pb-2.5 text-xs">' +
-                '<div><span class="text-slate-500">العميل:</span> <span class="font-bold text-slate-900">' + order.customerName + ' (' + order.city + ')</span></div>' +
-                '<span class="font-mono font-black bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded">' + order.orderId + '</span>' +
-                '</div>' +
-                '<div class="space-y-1">' + stepsHtml + '</div>' +
-                '<div class="border-t border-slate-200 pt-2 flex justify-between text-xs font-bold text-slate-700">' +
-                '<span>المنتج: ' + order.productTitle + ' (' + order.qty + ')</span>' +
-                '<span class="text-emerald-700">الإجمالي: ' + order.total + ' ر.س</span>' +
-                '</div>' +
-                '</div>';
-        }
-
-        function openInquiryModal() {
-            document.getElementById('inquiry-modal').classList.replace('hidden', 'flex');
-        }
-
-        function closeInquiryModal() {
-            document.getElementById('inquiry-modal').classList.replace('flex', 'hidden');
-        }
-
-        document.getElementById('inquiry-form').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            var name = document.getElementById('inq-name').value.trim();
-            var phone = document.getElementById('inq-phone').value.trim();
-            var msg = document.getElementById('inq-msg').value.trim();
-            var btn = document.getElementById('inq-submit-btn');
-            btn.disabled = true;
-            btn.textContent = 'جاري الإرسال...';
-
-            var text = '💬 <b>استفسار جديد من زائر:</b>\n👤 <b>الاسم:</b> ' + name + '\n📱 <b>الجوال:</b> <code>' + phone + '</code>\n❓ <b>السؤال:</b> ' + msg;
-            try {
-                await fetch('https://api.telegram.org/bot' + TELEGRAM_CONFIG.botToken + '/sendMessage', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        chat_id: TELEGRAM_CONFIG.chatId,
-                        text: text,
+                        text: tgMsg,
                         parse_mode: 'HTML'
                     })
-                });
-                alert('تم إرسال استفسارك بنجاح! سنتواصل معك قريباً.');
-                document.getElementById('inquiry-form').reset();
-                closeInquiryModal();
+                }).catch(function() {});
+
+                document.getElementById('modal-order-id').textContent = orderId;
+                document.getElementById('modal-order-total').textContent = 'المبلغ المطلوب عند الاستلام: ' + calc.total + ' ر.س';
+                document.getElementById('success-modal').classList.remove('hidden');
+                document.getElementById('checkout-form').reset();
+                loadStoreProducts();
             } catch (err) {
-                alert('حدث خطأ أثناء الإرسال، يمكنك مراسلتنا عبر واتساب مباشرة.');
+                errEl.textContent = '❌ حدث خطأ أثناء إرسال الطلب، يرجى المحاولة مرة أخرى.';
+                errEl.classList.remove('hidden');
             }
+
             btn.disabled = false;
-            btn.textContent = 'إرسال الاستفسار';
-        });
+            btn.textContent = '✅ تأكيد الطلب الآن (الدفع عند الاستلام)';
+        }
 
         function closeSuccessModal() {
-            document.getElementById('success-modal').classList.replace('flex', 'hidden');
-        }
-
-        function copyOrderId() {
-            var id = document.getElementById('modal-order-id').textContent;
-            navigator.clipboard.writeText(id);
-            alert('تم نسخ رقم الطلب: ' + id);
-        }
-
-        function start24HourCountdown() {
-            var STORAGE_KEY = 'ksa_store_offer_end_ts';
-            var DURATION_MS = 24 * 60 * 60 * 1000;
-            var endTs = Number(localStorage.getItem(STORAGE_KEY));
-
-            if (!endTs || endTs <= Date.now()) {
-                endTs = Date.now() + DURATION_MS;
-                localStorage.setItem(STORAGE_KEY, String(endTs));
-            }
-
-            function updateTimerUI() {
-                var remainingMs = endTs - Date.now();
-                if (remainingMs <= 0) {
-                    endTs = Date.now() + DURATION_MS;
-                    localStorage.setItem(STORAGE_KEY, String(endTs));
-                    remainingMs = DURATION_MS;
-                }
-                var totalSeconds = Math.floor(remainingMs / 1000);
-                var h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
-                var m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
-                var s = String(totalSeconds % 60).padStart(2, '0');
-                var formatted = h + ':' + m + ':' + s;
-
-                var topTimer = document.getElementById('countdown');
-                var cardTimer = document.getElementById('card-countdown');
-                if (topTimer) topTimer.textContent = formatted;
-                if (cardTimer) cardTimer.textContent = formatted;
-            }
-
-            updateTimerUI();
-            setInterval(updateTimerUI, 1000);
+            document.getElementById('success-modal').classList.add('hidden');
         }
     </script>
 </body>
